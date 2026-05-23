@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const BACKEND_URL = process.env.BACKEND_URL || "https://86qpncqj-8080.euw.devtunnels.ms/v1";
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://63.180.169.237:8080/v1";
 const PROXY_TIMEOUT = 60000;
 
 async function handler(
@@ -46,14 +46,14 @@ async function handler(
   } catch (error: any) {
     clearTimeout(timeoutId);
     console.error("Proxy error:", error);
-    
+
     if (error.name === "AbortError") {
       return NextResponse.json(
         { error: "Request timed out" },
         { status: 504 }
       );
     }
-    
+
     return NextResponse.json(
       { error: "Failed to connect to backend" },
       { status: 502 }
