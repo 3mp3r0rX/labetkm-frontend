@@ -1,0 +1,18 @@
+{
+  "status": "init",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000/",
+  "loginUser": "mase@mase.com",
+  "loginPassword": "12345678",
+  "executionArgs": {
+    "projectName": "labetkm-frontend",
+    "projectPath": "/Users/veirtex/Desktop/veirtex/labetkm-frontend",
+    "testIds": [],
+    "additionalInstruction": "Test the main features of the e-commerce site including: browsing products, adding to cart, user authentication, and checkout flow.",
+    "envs": {
+      "API_KEY": "sk-user-8ekgUmLX5BZLQ2we2radXRy-TEpKrgY18V2yr8RKKqZtrjJKuYKv7dDrps-S1JCn8ea56E7qeYZLMHIOL_YmilIOmZHIUu6JIlvYcyeucBBmujPSlkq9DyeRPj9l3AyWEZY"
+    }
+  },
+  "proxy": "http://c4ed24ce-7108-4397-908a-0f6889b382a9:7b8JDuubx0Gb188kGeyTj5ZAMuVyB0px@tun.testsprite.com:8080"
+}

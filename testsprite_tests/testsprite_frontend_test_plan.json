@@ -1,0 +1,515 @@
+[
+  {
+    "id": "TC001",
+    "title": "User Registration Success with Valid Data",
+    "description": "Verify that a user can successfully register with valid inputs and receives a JWT token.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Register page"
+      },
+      {
+        "type": "action",
+        "description": "Fill in valid user details: username, email, password, confirm password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify registration success message is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user is redirected to login or logged in state with JWT token stored"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "User Registration Validation Errors",
+    "description": "Verify form validation triggers and appropriate error messages are shown for invalid registration inputs.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Register page"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to register with empty required fields"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation errors for required fields are displayed"
+      },
+      {
+        "type": "action",
+        "description": "Enter mismatched passwords and submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify password mismatch error is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Enter invalid email format and submit"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify invalid email format error is displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "User Login Success with Valid Credentials",
+    "description": "Verify user can successfully login with valid credentials and JWT token is stored.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Login page"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid username/email and password"
+      },
+      {
+        "type": "action",
+        "description": "Submit login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user is authenticated and JWT token is stored in localStorage"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user is redirected to the intended page or home page"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Load Product Catalog with Pagination",
+    "description": "Verify the product listing page loads a paginated list of products with correct details.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the product listing page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify products are displayed with name, image, price, and add to cart button"
+      },
+      {
+        "type": "action",
+        "description": "Click pagination controls to load next page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify new products page loads and displays correct products"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Product Detail Page Display",
+    "description": "Verify product detail page loads correct information for selected product.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "From product listing, select a product to view details"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify product name, image, details, price, and add to cart button are displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Add Product to Shopping Cart and Persist in localStorage",
+    "description": "Verify user can add product to cart and cart items persist across page reloads.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to product detail or listing page"
+      },
+      {
+        "type": "action",
+        "description": "Add product to shopping cart"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify cart count updates in header"
+      },
+      {
+        "type": "action",
+        "description": "Reload or revisit the site"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify cart contents persist and match previously added items"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Update Cart Item Quantity and Remove Items",
+    "description": "Verify user can increase, decrease quantity of cart items and remove items successfully.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Shopping Cart page"
+      },
+      {
+        "type": "action",
+        "description": "Increase quantity of an existing cart item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify quantity updates and total price recalculates"
+      },
+      {
+        "type": "action",
+        "description": "Decrease quantity to minimum allowed (e.g., 1) and try to decrease further"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify quantity does not go below minimum"
+      },
+      {
+        "type": "action",
+        "description": "Remove an item from the cart"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify item is removed and cart updates accordingly"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Product Search Returns Correct Filtered Results",
+    "description": "Verify the product search page returns products that match the search query dynamically.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Search page"
+      },
+      {
+        "type": "action",
+        "description": "Enter search query in search input and submit"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify product listing only contains products matching the query"
+      },
+      {
+        "type": "action",
+        "description": "Enter search query with no matching results"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a no results message is displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Category Browsing Filters Products Correctly",
+    "description": "Verify selecting a category displays only products belonging to that category.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Categories page"
+      },
+      {
+        "type": "action",
+        "description": "Select a product category"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify product list updates to show only products from selected category"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Create Order Successfully with Authenticated User",
+    "description": "Verify authenticated user can create an order from the shopping cart and backend confirmation occurs.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as authenticated user"
+      },
+      {
+        "type": "action",
+        "description": "Add one or more products to the cart"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to cart and proceed to checkout/order creation"
+      },
+      {
+        "type": "action",
+        "description": "Submit order creation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify order success notification is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify order appears in order history"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "View Order History and Details",
+    "description": "Verify authenticated user can view their previous orders and drill down into order details.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as authenticated user"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to the Orders page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify list of past orders is displayed with correct data"
+      },
+      {
+        "type": "action",
+        "description": "Select an order to view detailed order information"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify detailed info matches backend data, including products, prices, status"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Track Active Orders with Real-time Updates",
+    "description": "Verify the order tracker page shows correct real-time status of active orders for authenticated users.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as authenticated user with active orders"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Order Tracker page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify current status information is displayed for active orders"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updates are reflected in UI when order status changes"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Edit User Profile Information and Persist Changes",
+    "description": "Verify authenticated user can update profile details and changes persist immediately in UI and backend.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as authenticated user"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Profile page"
+      },
+      {
+        "type": "action",
+        "description": "Edit profile fields such as name, email, phone"
+      },
+      {
+        "type": "action",
+        "description": "Submit profile update"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify success toast notification is shown"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updated profile data is immediately shown in UI"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Manage Shipping Addresses: Add, Edit, Remove",
+    "description": "Verify authenticated user can add new addresses, edit existing ones, and remove addresses from their profile.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as authenticated user"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Addresses page"
+      },
+      {
+        "type": "action",
+        "description": "Add a new shipping address with valid details"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify new address appears in list and success toast is shown"
+      },
+      {
+        "type": "action",
+        "description": "Edit an existing address"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify edited address updates in list and success notification appears"
+      },
+      {
+        "type": "action",
+        "description": "Remove an address from the list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify address is removed and list updates accordingly with notification"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Responsive Design Verification Across Devices",
+    "description": "Verify the UI renders correctly and is usable on desktop, tablet, and mobile screen sizes.",
+    "category": "ui",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open site on desktop resolution"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify UI elements are correctly sized and positioned with no overflow or clipping"
+      },
+      {
+        "type": "action",
+        "description": "Resize browser or open on tablet device"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify navigation, product listings, and forms adapt layout appropriately"
+      },
+      {
+        "type": "action",
+        "description": "Open site on mobile device or emulator"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify menu, buttons, text, and inputs are legible and easily accessible"
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Toast Notifications Appear for Key User Actions",
+    "description": "Verify toast notifications are triggered correctly for actions such as login success/failure, order creation, profile updates, and errors.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Perform a successful login"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify success toast notification is displayed and disappears after timeout"
+      },
+      {
+        "type": "action",
+        "description": "Perform a failed order creation or invalid action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify error toast notification is displayed with meaningful message"
+      },
+      {
+        "type": "action",
+        "description": "Update user profile information"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify profile update success toast appears"
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Shopping Cart Persistence Edge Cases",
+    "description": "Verify shopping cart handles edge cases such as clearing localStorage, session expiry, and invalid cart data gracefully.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Add items to cart"
+      },
+      {
+        "type": "action",
+        "description": "Manually clear localStorage cart data"
+      },
+      {
+        "type": "action",
+        "description": "Reload page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify cart is empty and no errors occur"
+      },
+      {
+        "type": "action",
+        "description": "Simulate corrupted cart data in localStorage"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify cart recovers gracefully or resets with no crashes"
+      }
+    ]
+  }
+]

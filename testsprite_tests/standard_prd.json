@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "project": "labetkm-frontend",
+    "date": "2026-01-15",
+    "prepared_by": "Software Development Manager"
+  },
+  "product_overview": "labetkm-frontend is a modern, responsive e-commerce frontend built with Next.js 14 and React 19. It offers users seamless shopping experiences including authentication, product browsing, cart management, order tracking, and profile management with a clean UI styled using Tailwind CSS.",
+  "core_goals": [
+    "Provide secure and smooth user authentication with JWT tokens.",
+    "Enable easy browsing and searching of products and categories.",
+    "Allow users to manage their shopping cart with persistent localStorage storage.",
+    "Support order creation, history tracking, and real-time order tracking.",
+    "Offer comprehensive user profile and address management features.",
+    "Ensure responsive design for usability on all devices.",
+    "Deliver real-time feedback using toast notifications to improve user experience."
+  ],
+  "key_features": [
+    "User Authentication supporting registration, login, and profile management using JWT tokens.",
+    "Product Catalog with pagination and detailed product pages including add to cart functionality.",
+    "Shopping Cart management with localStorage persistence and quantity controls.",
+    "Product Search functionality with results displayed dynamically on a dedicated page.",
+    "Category Browsing to filter and view products by category.",
+    "Order Management including order creation, viewing order history, and order tracking.",
+    "User Profile Management for editing personal details and viewing account info.",
+    "Address Management for adding, editing, and removing shipping addresses.",
+    "Responsive Design ensuring proper display and usability across desktop and mobile devices.",
+    "Toast Notifications for user feedback on actions like login, order creation, and errors."
+  ],
+  "user_flow_summary": [
+    "User lands on Home page featuring highlighted products and navigates via Header and Footer.",
+    "User registers or logs in via the Register or Login pages with validation and then gains authenticated access.",
+    "Authenticated users browse products through Categories or Search, view Product Details, and add items to Cart.",
+    "Users manage their Cart, adjust quantities, and proceed to create orders.",
+    "Users access Orders page to view historical purchases and Order Tracker page for live tracking on active orders.",
+    "Users visit Profile and Addresses pages to manage personal information and shipping addresses.",
+    "Notifications appear as Toasts to confirm successful actions or errors during user interactions."
+  ],
+  "validation_criteria": [
+    "User registration and login enforce form validation and return correct authentication tokens.",
+    "Product listings and pagination load accurately with API integration.",
+    "Shopping Cart persists items correctly between sessions using localStorage.",
+    "Search queries return filtered product results matching user input.",
+    "Category browsing correctly lists products by selected category.",
+    "Order creation successfully posts to backend with proper user authentication.",
+    "Order history and tracking display accurate information reflecting backend data.",
+    "Profile and address updates persist and reflect immediately in the UI.",
+    "Responsive design tested and verified across multiple device sizes and browsers.",
+    "Toast notifications trigger on all key user actions to confirm success or report errors."
+  ],
+  "code_summary": {
+    "project_name": "labetkm-frontend",
+    "project_type": "frontend",
+    "tech_stack": {
+      "framework": "Next.js 14 (App Router)",
+      "ui_library": "React 19",
+      "language": "TypeScript",
+      "styling": "Tailwind CSS",
+      "testing": "Playwright",
+      "state_management": "React Context API"
+    },
+    "key_features": [
+      "User Authentication with JWT tokens",
+      "Product Catalog with pagination",
+      "Shopping Cart with localStorage persistence",
+      "Product search functionality",
+      "Category browsing",
+      "Order management (create, history, tracking)",
+      "User profile management",
+      "Address management",
+      "Responsive design",
+      "Toast notifications"
+    ],
+    "pages": [
+      {
+        "route": "/",
+        "name": "Home",
+        "description": "Landing page with featured products and hero section"
+      },
+      {
+        "route": "/login",
+        "name": "Login",
+        "description": "User authentication page"
+      },
+      {
+        "route": "/register",
+        "name": "Register",
+        "description": "User registration with form validation"
+      },
+      {
+        "route": "/cart",
+        "name": "Shopping Cart",
+        "description": "Cart management with quantity controls"
+      },
+      {
+        "route": "/categories",
+        "name": "Categories",
+        "description": "Browse product categories"
+      },
+      {
+        "route": "/products/[id]",
+        "name": "Product Detail",
+        "description": "Individual product information page"
+      },
+      {
+        "route": "/orders",
+        "name": "Orders",
+        "description": "Order history page (auth required)"
+      },
+      {
+        "route": "/orders/tracker",
+        "name": "Order Tracker",
+        "description": "Track active orders (auth required)"
+      },
+      {
+        "route": "/profile",
+        "name": "Profile",
+        "description": "User profile management (auth required)"
+      },
+      {
+        "route": "/addresses",
+        "name": "Addresses",
+        "description": "Address management (auth required)"
+      },
+      {
+        "route": "/search",
+        "name": "Search",
+        "description": "Product search results page"
+      }
+    ],
+    "components": [
+      "Header - Navigation with search, cart count, auth state",
+      "Footer - Site navigation and links",
+      "ProductCard - Product display with add to cart",
+      "ActivationBanner - User activation notification",
+      "Toast - Notification component"
+    ],
+    "contexts": [
+      "AuthContext - Authentication state management",
+      "CartContext - Shopping cart state management",
+      "AddressContext - Address state management",
+      "ToastContext - Notification state management"
+    ],
+    "api_integration": {
+      "base_url": "http://localhost:8080/v1",
+      "authentication": "JWT tokens",
+      "endpoints": {
+        "auth": [
+          "POST /authentication/user - Register",
+          "POST /authentication/token - Login",
+          "GET /users/profile - Get profile"
+        ],
+        "products": [
+          "GET /products/ - List products",
+          "GET /products/:id - Get product details",
+          "POST /products/search - Search products"
+        ],
+        "categories": [
+          "GET /categories/ - List categories"
+        ],
+        "orders": [
+          "POST /orders/ - Create order",
+          "GET /orders/history - Order history",
+          "GET /orders/tracker - Track orders",
+          "GET /orders/:id - Order details"
+        ]
+      }
+    },
+    "state_management": {
+      "localStorage": [
+        "JWT authentication token",
+        "Shopping cart items",
+        "User data"
+      ],
+      "context_api": [
+        "AuthContext - isAuthenticated, token, user",
+        "CartContext - items, totalItems, totalPrice",
+        "AddressContext - addresses",
+        "ToastContext - notifications"
+      ]
+    },
+    "styling": {
+      "framework": "Tailwind CSS",
+      "design_tokens": {
+        "brand-primary": "#6366f1 (indigo)",
+        "brand-secondary": "#8b5cf6 (violet)",
+        "brand-accent": "#06b6d4 (cyan)",
+        "brand-dark": "#0f172a (slate)"
+      }
+    },
+    "delivery_rules": {
+      "≤ $5.00": "$0.25",
+      "≤ $20.00": "$0.50",
+      "> $20.00": "Free delivery"
+    }
+  }
+}
